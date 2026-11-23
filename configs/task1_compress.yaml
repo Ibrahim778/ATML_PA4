@@ -1,0 +1,70 @@
+base_config: configs/base.yaml
+task: task1
+
+model_id: Qwen/Qwen2.5-1.5B          # base checkpoint, NOT instruct
+dtype: float16
+eligible: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+data:   # course locked files (relative to paths.course_data)
+  calibration: public_locked/c4_calibration_locked.jsonl.gz     # 128 x 512
+  development: public_locked/c4_development_locked.jsonl.gz     # 32 x 512 (allocation selection only)
+  wikitext: public_locked/wikitext2_test_windows_locked.jsonl.gz
+  c4_val: public_locked/c4_validation_windows_locked.jsonl.gz
+  hellaswag: public_locked/hellaswag_val_locked.jsonl.gz        # 2,000; first 512 = diagnostic subset
+  hellaswag_diag_n: 512
+
+eval:
+  ppl_batch: 8
+  hs_batch_examples: 8            # 4 endings each -> 32 sequences per forward
+  hs_format: lm-eval-harness hellaswag (preprocess + " " target delimiter), reimplemented in task1_compress/evaluate.py
+
+calib:
+  error_tokens: 2048              # tokens per projection kept on CPU for layer-output error / AWQ search
+  stats_file: outputs/task1/calib_stats.pt
+
+prune:
+  sparsities: [0.25, 0.50, 0.75]
+  nonuniform:                      # P3
+    targets: [0.50, 0.75]
+    unit: block                    # allocation unit = full Transformer block (7 projections share s_l)
+    s_min: 0.10
+    s_max: 0.85
+    # Candidate designs fixed BEFORE any test evaluation; chosen on the 32-seq C4 dev split only.
+    candidates:
+      - {measure: owl, M: 5, lam: 0.04}
+      - {measure: owl, M: 5, lam: 0.08}
+      - {measure: owl, M: 5, lam: 0.12}
+      - {measure: owl, M: 3, lam: 0.08}
+      - {measure: owl, M: 7, lam: 0.08}
+      - {measure: block_loss, lam: 0.04}
+      - {measure: block_loss, lam: 0.08}
+      - {measure: block_loss, lam: 0.12}
+    selection: min dev NLL per target sparsity
+    block_loss_probe: {sparsity: 0.75, n_seqs: 32}    # first 32 calibration sequences
+
+quant:
+  bits: [8, 4, 3]
+  group_size: 128
+  # scale: FP16, s = (wmax - wmin)/(2^b - 1); zero-point: integer z = round(-wmin/s) clipped to [0, 2^b-1],
+  # stored as one uint8 per group; rounding: round-half-to-even; padding: input columns padded to a
+  # multiple of the group size with zeros (none needed for Qwen2.5-1.5B); packing: LSB-first bitstream per matrix.
+  awq:
+    alphas: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+  mixed:                           # Q3
+    allowed_bits: [2, 3, 4, 8]
+    unit: awq_group                # per block: {qkv, o, gate_up, down} (shares one AWQ scale vector)
+    budgets: {int4: 4, int3: 3}    # name -> uniform Q2 bit width whose total packed bytes is the cap
+    candidates:
+      - {weighting: relative}      # sum of relative output error of the unit
+      - {weighting: absolute}      # relative error x share of total output energy
+      - {weighting: params}        # relative error x share of unit parameter count
+    selection: min dev NLL per budget
+
+resources:
+  prefill_lengths: [512, 2048]
+  decode_tokens: 64
+  warmup: 2
+  reps: 5
+
+bootstrap: 2000
+qualitative_n: 12

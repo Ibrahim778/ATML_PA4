@@ -1,0 +1,21 @@
+# Shared settings. Task configs inherit from this file via `base_config`.
+seed: 6304
+device: auto              # auto -> cuda, then mps, then cpu
+paths:
+  course_repo: data/atml-pa4-datasets          # clone of the course data repository
+  course_data: data/atml-pa4-datasets/data     # its data/ folder (manifests, locked files, banks)
+  outputs_dir: outputs
+  ids_dir: ids
+  results_dir: results
+  report_dir: report
+course_data_repo:
+  url: https://github.com/AbDu11aHHH/atml-pa4-datasets.git
+  commit: 6a0a9ec9da7ef3d313ee3036cfec493886723644    # pinned (2026-11-18)
+# Hugging Face revisions are NOT pinned here: they are read from
+# data/atml-pa4-datasets/data/local_source_revisions.json, written by the course setup script on
+# its first run (copied to ids/local_source_revisions.json by scripts.fetch_data).
+models:
+  base: Qwen/Qwen2.5-1.5B                 # Task 1
+  instruct: Qwen/Qwen2.5-1.5B-Instruct    # Task 2C, Task 3 teacher/target
+  draft: Qwen/Qwen2.5-0.5B-Instruct       # Task 3 student/draft
+attn_implementation: sdpa

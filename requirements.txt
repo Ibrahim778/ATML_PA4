@@ -1,0 +1,20 @@
+# ATML PA4. Python 3.10-3.12.
+# transformers / huggingface_hub are pinned by the assignment (cache-editing experiments).
+# torch: install the CUDA build that matches the GPU. RTX PRO 6000 (Blackwell, sm_120) needs cu128:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# Record what actually ran with `python -m scripts.record_env` (-> results/env_<host>.json).
+torch>=2.7
+transformers==4.57.1
+huggingface_hub==0.36.2
+peft>=0.13,<0.18        # LoRA for Task 3 (merge_and_unload); 0.17 supports transformers 4.57
+accelerate
+datasets>=3,<5
+safetensors
+numpy
+scipy
+pandas
+pyarrow
+matplotlib
+pyyaml
+tqdm
+pytest

@@ -1,0 +1,109 @@
+base_config: configs/base.yaml
+task: task2
+
+# ---------------------------------------------------------------- Part A: attention operators
+ops:
+  B: 2
+  H: 4
+  d: 64
+  lengths: [256, 512, 1024, 2048, 4096, 8192]
+  dtypes: [float16, float32]
+  tile_sizes: [32, 64, 128, 256]       # A2 correctness sweep (block_q = block_k)
+  bench_tile: 128                      # tile used for timing
+  max_ref_len: 4096                    # dense FP32 reference (outputs + grads) only up to this L
+  max_dense_len: 8192                  # dense benchmark attempted up to this L (OOM recorded, not forced)
+  max_tiled_bwd_len: 4096              # Python tiled backward (autograd) attempted up to this L
+  warmup: 3
+  reps: 10
+
+# ---------------------------------------------------------------- Part B: MQAR
+mqar:
+  T: 256
+  vocab: 256
+  n_classes: 64            # value IDs 128..191 -> class = id - 128 (label-space chance 1/64)
+  d_model: 128
+  n_heads: 4
+  n_layers: 2
+  mlp_mult: 4
+  window: 64
+  dilation: 4               # dilated heads: offsets {0, 4, ..., 252}
+  dilated_positions: 64
+  topk: 64                  # test-time content-selected top-k control on the dense model
+  train:
+    batch: 32
+    updates: 4500
+    lr: 8.0e-4
+    weight_decay: 0.01
+    warmup: 200
+    final_lr_frac: 0.15
+    clip: 1.0
+    eval_at: [500, 1000, 1500, 2000, 3000, 4500]
+    seeds: [6304, 6305, 6306]
+    # training stream: make_example('train', K, regime, index) with
+    # index = (seed - 6304) * 10_000_000 + update * batch + b  (disjoint per seed; identical across methods)
+    seed_stride: 10000000
+  eval_batch: 256
+  dist_bins: [0, 32, 64, 128, 256]
+  # runs: name -> (attention, K, training regime)
+  runs:
+    dense_mixed_K4:   {attn: dense,   K: 4,  regime: mixed}
+    dense_mixed_K8:   {attn: dense,   K: 8,  regime: mixed}
+    dense_mixed_K16:  {attn: dense,   K: 16, regime: mixed}
+    dense_near_K16:   {attn: dense,   K: 16, regime: near}
+    window_near_K4:   {attn: window,  K: 4,  regime: near}
+    window_near_K8:   {attn: window,  K: 8,  regime: near}
+    window_near_K16:  {attn: window,  K: 16, regime: near}
+    window_mixed_K16: {attn: window,  K: 16, regime: mixed}
+    linear_mixed_K4:  {attn: linear,  K: 4,  regime: mixed}
+    linear_mixed_K8:  {attn: linear,  K: 8,  regime: mixed}
+    linear_mixed_K16: {attn: linear,  K: 16, regime: mixed}
+    dilated_mixed_K4: {attn: dilated, K: 4,  regime: mixed}
+    dilated_mixed_K16: {attn: dilated, K: 16, regime: mixed}
+    # B3 intervention: delta-rule (selective erase-then-write) update of the linear-attention state
+    delta_mixed_K16:  {attn: delta,   K: 16, regime: mixed}
+  # test-time-only mask controls: (trained run, attention used at test time)
+  test_time_controls:
+    - {run: dense_mixed_K16, attn: window}
+    - {run: dense_near_K16, attn: window}
+    - {run: dense_mixed_K16, attn: topk}
+  intervention:
+    name: delta
+    comparator: linear_mixed_K16
+    prediction: >-
+      ELU+1 linear attention adds every key/value outer product to one 32x32 state per head, so with
+      K=16 pairs the retrieved value is a sum of interfering values and far/mixed accuracy should stay
+      low. A delta-rule state (S <- S + beta_t k_t (v_t - S^T k_t)^T, L2-normalised keys/queries,
+      beta_t = sigmoid(w^T x_t)) overwrites the value stored under a key instead of accumulating, so we
+      predict higher K=16 accuracy than ELU+1 linear attention at every distance bin, with the same
+      per-head state size (32x32, no normaliser) and +516 parameters per layer (<1%).
+    selection_rule: no hyperparameter search; the final 4,500-update checkpoint is used (development set only for learning curves)
+  bench:
+    lengths: [256, 1024, 4096, 8192]
+    B: 8
+    warmup: 3
+    reps: 10
+
+# ---------------------------------------------------------------- Part C: KV cache memory
+kv:
+  model_id: Qwen/Qwen2.5-1.5B-Instruct
+  cases: kv_retrieval/kv_retrieval_cases.jsonl.gz
+  question_marker: "QUESTION_BEGIN"
+  group: 64
+  ref_bits: 4
+  hybrid_bits: 2
+  sink: 8
+  recent: 64
+  max_new_tokens: 8
+  answer_regex: "\\d{5}"
+  # retention selection: one position set per LAYER, shared by all KV heads of that layer (and by K and V);
+  # question-aware score = FP32 attention mass from every question-suffix query (all query heads) onto each
+  # context position, summed over heads and question tokens.
+  index_encoding: bitmask     # selected FP16 positions stored as a ceil(L/8)-byte bitmask per layer
+  methods: [fp16, sink_recent, question_aware, int4_tokenwise, int4_ck_tv, hybrid]
+  bootstrap: 2000
+  bench:
+    batch_sizes: [1, 8]
+    lengths: [2048, 4096]
+    warmup: 3
+    reps: 10
+  qualitative_ids: [KV-2048-start-0-00, KV-2048-middle-8-00, KV-4096-end-2-00, KV-4096-middle-8-01]
