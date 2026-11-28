@@ -1,0 +1,254 @@
+{
+  "offpolicy_s6304_gamma2": {
+    "acceptance_diff_vs_original": {
+      "ci_high": 0.025374777693577166,
+      "ci_low": -0.00138560669717464,
+      "diff": 0.012686896284660769,
+      "n": 240,
+      "n_boot": 2000,
+      "p_two_sided": 0.075
+    },
+    "speedup": {
+      "ci_high": 0.901961520470136,
+      "ci_low": 0.7782787117511534,
+      "mean": 0.8356501842892692,
+      "n": 240
+    },
+    "throughput_ratio_vs_original": {
+      "ci_high": 1.029400244945708,
+      "ci_low": 1.0011053427235848,
+      "n": 240,
+      "ratio": 1.0151649206588782
+    },
+    "throughput_ratio_vs_target": {
+      "ci_high": 0.7961583851379311,
+      "ci_low": 0.7687380543954719,
+      "n": 240,
+      "ratio": 0.7830535081339752
+    }
+  },
+  "offpolicy_s6304_gamma4": {
+    "acceptance_diff_vs_original": {
+      "ci_high": 0.030286208384328696,
+      "ci_low": 0.007579135814914814,
+      "diff": 0.018580460241209743,
+      "n": 240,
+      "n_boot": 2000,
+      "p_two_sided": 0.001
+    },
+    "speedup": {
+      "ci_high": 0.8747331063957953,
+      "ci_low": 0.7514564460460302,
+      "mean": 0.8055108820841976,
+      "n": 240
+    },
+    "throughput_ratio_vs_original": {
+      "ci_high": 1.043320838269052,
+      "ci_low": 1.0008829942301052,
+      "n": 240,
+      "ratio": 1.022203236645854
+    },
+    "throughput_ratio_vs_target": {
+      "ci_high": 0.7913083598353011,
+      "ci_low": 0.7529744196560719,
+      "n": 240,
+      "ratio": 0.7722358190375475
+    }
+  },
+  "offpolicy_s6305_gamma2": {
+    "acceptance_diff_vs_original": {
+      "ci_high": 0.02851708908777097,
+      "ci_low": 0.007159756189472798,
+      "diff": 0.017584146257467872,
+      "n": 240,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    },
+    "speedup": {
+      "ci_high": 0.9134236982167901,
+      "ci_low": 0.7767005949656218,
+      "mean": 0.8352897750663526,
+      "n": 240
+    },
+    "throughput_ratio_vs_original": {
+      "ci_high": 1.0279934734018776,
+      "ci_low": 1.0012474029814906,
+      "n": 240,
+      "ratio": 1.014783410923506
+    },
+    "throughput_ratio_vs_target": {
+      "ci_high": 0.7954522832974557,
+      "ci_low": 0.769084077779346,
+      "n": 240,
+      "ratio": 0.7829323669283387
+    }
+  },
+  "offpolicy_s6305_gamma4": {
+    "acceptance_diff_vs_original": {
+      "ci_high": 0.0256713430460745,
+      "ci_low": 0.004213971360603911,
+      "diff": 0.014730645076776377,
+      "n": 240,
+      "n_boot": 2000,
+      "p_two_sided": 0.007
+    },
+    "speedup": {
+      "ci_high": 0.9170245535913034,
+      "ci_low": 0.7729449749588082,
+      "mean": 0.8389956422555093,
+      "n": 240
+    },
+    "throughput_ratio_vs_original": {
+      "ci_high": 1.0323752997612219,
+      "ci_low": 0.9937695357917078,
+      "n": 240,
+      "ratio": 1.013481531971201
+    },
+    "throughput_ratio_vs_target": {
+      "ci_high": 0.7844097710034996,
+      "ci_low": 0.7464974194273905,
+      "n": 240,
+      "ratio": 0.7654160168779202
+    }
+  },
+  "onpolicy_s6304_gamma2": {
+    "acceptance_diff_vs_original": {
+      "ci_high": 0.017255632361409777,
+      "ci_low": -0.01172722502772655,
+      "diff": 0.003887337454489025,
+      "n": 240,
+      "n_boot": 2000,
+      "p_two_sided": 0.596
+    },
+    "speedup": {
+      "ci_high": 0.9307024816265673,
+      "ci_low": 0.7849735551661343,
+      "mean": 0.8505025392035798,
+      "n": 240
+    },
+    "throughput_ratio_vs_original": {
+      "ci_high": 1.0192429706530648,
+      "ci_low": 0.9900754530074287,
+      "n": 240,
+      "ratio": 1.0044719316873738
+    },
+    "throughput_ratio_vs_target": {
+      "ci_high": 0.787671159398146,
+      "ci_low": 0.7597391209762995,
+      "n": 240,
+      "ratio": 0.7743575222395598
+    }
+  },
+  "onpolicy_s6304_gamma4": {
+    "acceptance_diff_vs_original": {
+      "ci_high": 0.01167248411917036,
+      "ci_low": -0.011690900148994323,
+      "diff": 0.0006357333036740678,
+      "n": 240,
+      "n_boot": 2000,
+      "p_two_sided": 0.898
+    },
+    "speedup": {
+      "ci_high": 0.8717655352354639,
+      "ci_low": 0.745317139468455,
+      "mean": 0.8037840047971238,
+      "n": 240
+    },
+    "throughput_ratio_vs_original": {
+      "ci_high": 1.020471394193145,
+      "ci_low": 0.9754724947499076,
+      "n": 240,
+      "ratio": 0.9984064160810074
+    },
+    "throughput_ratio_vs_target": {
+      "ci_high": 0.7738380899741484,
+      "ci_low": 0.7361213134208116,
+      "n": 240,
+      "ratio": 0.7544716071463925
+    }
+  },
+  "onpolicy_s6305_gamma2": {
+    "acceptance_diff_vs_original": {
+      "ci_high": 0.02044934608433529,
+      "ci_low": -0.008328094730537425,
+      "diff": 0.006849237541409076,
+      "n": 240,
+      "n_boot": 2000,
+      "p_two_sided": 0.362
+    },
+    "speedup": {
+      "ci_high": 0.8715687425127596,
+      "ci_low": 0.7605839076698643,
+      "mean": 0.8113455119616565,
+      "n": 240
+    },
+    "throughput_ratio_vs_original": {
+      "ci_high": 1.0225511740382325,
+      "ci_low": 0.993383540887967,
+      "n": 240,
+      "ratio": 1.0081555406797709
+    },
+    "throughput_ratio_vs_target": {
+      "ci_high": 0.7905013568324507,
+      "ci_low": 0.7649547578312964,
+      "n": 240,
+      "ratio": 0.7784220459026139
+    }
+  },
+  "onpolicy_s6305_gamma4": {
+    "acceptance_diff_vs_original": {
+      "ci_high": 0.019912023735642027,
+      "ci_low": -0.008716725480248919,
+      "diff": 0.006338245254919041,
+      "n": 240,
+      "n_boot": 2000,
+      "p_two_sided": 0.4
+    },
+    "speedup": {
+      "ci_high": 0.8915306424278212,
+      "ci_low": 0.7573451343971552,
+      "mean": 0.8188454086527631,
+      "n": 240
+    },
+    "throughput_ratio_vs_original": {
+      "ci_high": 1.0140688388332857,
+      "ci_low": 0.9694843119472846,
+      "n": 240,
+      "ratio": 0.9925341388241745
+    },
+    "throughput_ratio_vs_target": {
+      "ci_high": 0.7712930209924309,
+      "ci_low": 0.7308114366868868,
+      "n": 240,
+      "ratio": 0.7511760296955824
+    }
+  },
+  "original_gamma2": {
+    "speedup": {
+      "ci_high": 0.9457682987099503,
+      "ci_low": 0.8028454803301218,
+      "mean": 0.8702344649977878,
+      "n": 240
+    },
+    "throughput_ratio_vs_target": {
+      "ci_high": 0.7860222527305523,
+      "ci_low": 0.7581602134871287,
+      "n": 240,
+      "ratio": 0.772375011902557
+    }
+  },
+  "original_gamma4": {
+    "speedup": {
+      "ci_high": 0.9019021881082296,
+      "ci_low": 0.7678609949292835,
+      "mean": 0.8309780762227402,
+      "n": 240
+    },
+    "throughput_ratio_vs_target": {
+      "ci_high": 0.7744673496408648,
+      "ci_low": 0.7356504115506843,
+      "n": 240,
+      "ratio": 0.754830535769527
+    }
+  }
+}

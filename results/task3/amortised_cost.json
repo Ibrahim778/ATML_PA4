@@ -1,0 +1,58 @@
+{
+  "offpolicy_s6304_gamma2": {
+    "per_request_saving_vs_original_draft_s": -0.0013050653417072122,
+    "per_request_saving_vs_target_s": -0.07999935945836112,
+    "requests_to_break_even_vs_original": null,
+    "requests_to_break_even_vs_target": null,
+    "upfront_seconds": 976.1937745169998
+  },
+  "offpolicy_s6304_gamma4": {
+    "per_request_saving_vs_original_draft_s": 0.005282014483301123,
+    "per_request_saving_vs_target_s": -0.09306289463748574,
+    "requests_to_break_even_vs_original": 184814.67205423184,
+    "requests_to_break_even_vs_target": null,
+    "upfront_seconds": 976.1937745169998
+  },
+  "offpolicy_s6305_gamma2": {
+    "per_request_saving_vs_original_draft_s": -0.01039536732083468,
+    "per_request_saving_vs_target_s": -0.088759608054166,
+    "requests_to_break_even_vs_original": null,
+    "requests_to_break_even_vs_target": null,
+    "upfront_seconds": 974.3840781249999
+  },
+  "offpolicy_s6305_gamma4": {
+    "per_request_saving_vs_original_draft_s": 0.003812029499950631,
+    "per_request_saving_vs_target_s": -0.09466356425003825,
+    "requests_to_break_even_vs_original": 255607.6961465327,
+    "requests_to_break_even_vs_target": null,
+    "upfront_seconds": 974.3840781249999
+  },
+  "onpolicy_s6304_gamma2": {
+    "per_request_saving_vs_original_draft_s": -0.004441166595853474,
+    "per_request_saving_vs_target_s": -0.08325371296253936,
+    "requests_to_break_even_vs_original": null,
+    "requests_to_break_even_vs_target": null,
+    "upfront_seconds": 520.1020916169996
+  },
+  "onpolicy_s6304_gamma4": {
+    "per_request_saving_vs_original_draft_s": -0.006090515916709671,
+    "per_request_saving_vs_target_s": -0.1042151031000022,
+    "requests_to_break_even_vs_original": null,
+    "requests_to_break_even_vs_target": null,
+    "upfront_seconds": 520.1020916169996
+  },
+  "onpolicy_s6305_gamma2": {
+    "per_request_saving_vs_original_draft_s": -0.0065314511750007576,
+    "per_request_saving_vs_target_s": -0.08505388050414808,
+    "requests_to_break_even_vs_original": null,
+    "requests_to_break_even_vs_target": null,
+    "upfront_seconds": 521.1938028149998
+  },
+  "onpolicy_s6305_gamma4": {
+    "per_request_saving_vs_original_draft_s": 0.0013262377999770925,
+    "per_request_saving_vs_target_s": -0.09688271061663911,
+    "requests_to_break_even_vs_original": 392986.68973543216,
+    "requests_to_break_even_vs_target": null,
+    "upfront_seconds": 521.1938028149998
+  }
+}

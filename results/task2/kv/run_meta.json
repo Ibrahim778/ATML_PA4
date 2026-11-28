@@ -1,0 +1,76 @@
+{
+  "channels_C": 7168,
+  "config": {
+    "answer_regex": "\\d{5}",
+    "bench": {
+      "batch_sizes": [
+        1,
+        8
+      ],
+      "lengths": [
+        2048,
+        4096
+      ],
+      "reps": 10,
+      "warmup": 3
+    },
+    "bootstrap": 2000,
+    "cases": "kv_retrieval/kv_retrieval_cases.jsonl.gz",
+    "group": 64,
+    "hybrid_bits": 2,
+    "index_encoding": "bitmask",
+    "max_new_tokens": 8,
+    "methods": [
+      "fp16",
+      "sink_recent",
+      "question_aware",
+      "int4_tokenwise",
+      "int4_ck_tv",
+      "hybrid"
+    ],
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "qualitative_ids": [
+      "KV-2048-start-0-00",
+      "KV-2048-middle-8-00",
+      "KV-4096-end-2-00",
+      "KV-4096-middle-8-01"
+    ],
+    "question_marker": "QUESTION_BEGIN",
+    "recent": 64,
+    "ref_bits": 4,
+    "sink": 8
+  },
+  "env": {
+    "cuda_capability": [
+      12,
+      0
+    ],
+    "cuda_device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "cudnn": 91900,
+    "git_commit": null,
+    "hf_revisions": {
+      "c4": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+      "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "model_base": "8faed761d45a263340a0528343f099c05c9a4323",
+      "model_draft": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "model_target": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3"
+    },
+    "huggingface_hub": "0.36.2",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "time_utc": "2026-11-26T11:31:33Z",
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "transformers": "4.57.1"
+  },
+  "model": {
+    "attn_implementation": "sdpa",
+    "dtype": "torch.float16",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "tokenizer": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "n_layers": 28
+}

@@ -1,0 +1,67 @@
+{
+  "reference_gap_original_draft_bank": {
+    "source_length": 6.562646998102338,
+    "target_entropy": 0.1382579326791435,
+    "target_logp_next": -0.40757381364678963
+  },
+  "source_length": {
+    "ks_prompt_level": {
+      "p": 0.9999542705402878,
+      "stat": 0.041666666666666685
+    },
+    "n_prompts": 120,
+    "paired_by_prompt": {
+      "ci_high": 1.8339583333333298,
+      "ci_low": -9.683541666666667,
+      "diff": -3.908333333333333,
+      "n": 120,
+      "n_boot": 2000,
+      "p_two_sided": 0.191
+    }
+  },
+  "target_entropy": {
+    "ks_prompt_level": {
+      "p": 0.8011935641620114,
+      "stat": 0.08333333333333337
+    },
+    "n_prompts": 120,
+    "paired_by_prompt": {
+      "ci_high": 0.03970162325649626,
+      "ci_low": -0.054983408292186606,
+      "diff": -0.00929935697281699,
+      "n": 120,
+      "n_boot": 2000,
+      "p_two_sided": 0.701
+    }
+  },
+  "target_logp_next": {
+    "ks_prompt_level": {
+      "p": 0.3065582476885422,
+      "stat": 0.12500000000000003
+    },
+    "n_prompts": 120,
+    "paired_by_prompt": {
+      "ci_high": -0.0038126883032481833,
+      "ci_low": -0.19221408585330602,
+      "diff": -0.08940818370769454,
+      "n": 120,
+      "n_boot": 2000,
+      "p_two_sided": 0.04
+    }
+  },
+  "tv": {
+    "ks_prompt_level": {
+      "p": 0.6966800040199376,
+      "stat": 0.09166666666666667
+    },
+    "n_prompts": 120,
+    "paired_by_prompt": {
+      "ci_high": 0.009502100538647579,
+      "ci_low": -0.011962739496714198,
+      "diff": -0.0013158022542468283,
+      "n": 120,
+      "n_boot": 2000,
+      "p_two_sided": 0.768
+    }
+  }
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "bank": "student_onpolicy_s6304",
+    "position": 44,
+    "prompt_id": "SHORT-familiar-0017",
+    "tv_offpolicy_s6304": 0.10613986849784851,
+    "tv_onpolicy_s6304": 0.653588593006134,
+    "workload": "familiar"
+  },
+  {
+    "bank": "teacher",
+    "position": 187,
+    "prompt_id": "GSM8K-0045",
+    "tv_offpolicy_s6304": 0.8527556657791138,
+    "tv_onpolicy_s6304": 0.3344195485115051,
+    "workload": "math"
+  },
+  {
+    "bank": "student_offpolicy_s6305",
+    "position": 67,
+    "prompt_id": "GSM8K-0038",
+    "tv_offpolicy_s6304": 0.0013473969884216785,
+    "tv_onpolicy_s6304": 0.5169118046760559,
+    "workload": "math"
+  },
+  {
+    "bank": "student_offpolicy_s6305",
+    "position": 44,
+    "prompt_id": "GSM8K-0031",
+    "tv_offpolicy_s6304": 0.24396175146102905,
+    "tv_onpolicy_s6304": 0.6981762647628784,
+    "workload": "math"
+  },
+  {
+    "bank": "student_onpolicy_s6305",
+    "position": 75,
+    "prompt_id": "GSM8K-0049",
+    "tv_offpolicy_s6304": 0.12236452102661133,
+    "tv_onpolicy_s6304": 0.5626757740974426,
+    "workload": "math"
+  },
+  {
+    "bank": "student_offpolicy_s6304",
+    "position": 34,
+    "prompt_id": "GSM8K-0022",
+    "tv_offpolicy_s6304": 0.6975648999214172,
+    "tv_onpolicy_s6304": 0.2591742277145386,
+    "workload": "math"
+  },
+  {
+    "bank": "original_draft",
+    "position": 44,
+    "prompt_id": "GSM8K-0002",
+    "tv_offpolicy_s6304": 0.25494906306266785,
+    "tv_onpolicy_s6304": 0.6789846420288086,
+    "workload": "math"
+  },
+  {
+    "bank": "student_offpolicy_s6305",
+    "position": 11,
+    "prompt_id": "SHORT-familiar-0020",
+    "tv_offpolicy_s6304": 0.027328088879585266,
+    "tv_onpolicy_s6304": 0.4459931552410126,
+    "workload": "familiar"
+  },
+  {
+    "bank": "teacher",
+    "position": 78,
+    "prompt_id": "GSM8K-0018",
+    "tv_offpolicy_s6304": 0.3231249153614044,
+    "tv_onpolicy_s6304": 0.7321979403495789,
+    "workload": "math"
+  },
+  {
+    "bank": "student_onpolicy_s6304",
+    "position": 147,
+    "prompt_id": "GSM8K-0025",
+    "tv_offpolicy_s6304": 0.631678581237793,
+    "tv_onpolicy_s6304": 0.22519038617610931,
+    "workload": "math"
+  },
+  {
+    "bank": "exact_spec_original_gamma4",
+    "position": 25,
+    "prompt_id": "GSM8K-0030",
+    "tv_offpolicy_s6304": 0.8934098482131958,
+    "tv_onpolicy_s6304": 0.49302005767822266,
+    "workload": "math"
+  },
+  {
+    "bank": "student_onpolicy_s6305",
+    "position": 41,
+    "prompt_id": "GSM8K-0055",
+    "tv_offpolicy_s6304": 0.10812216252088547,
+    "tv_onpolicy_s6304": 0.5072769522666931,
+    "workload": "math"
+  },
+  {
+    "bank": "student_offpolicy_s6304",
+    "position": 145,
+    "prompt_id": "GSM8K-0000",
+    "tv_offpolicy_s6304": 0.12652696669101715,
+    "tv_onpolicy_s6304": 0.5246657133102417,
+    "workload": "math"
+  },
+  {
+    "bank": "student_offpolicy_s6304",
+    "position": 35,
+    "prompt_id": "GSM8K-0037",
+    "tv_offpolicy_s6304": 0.5732367634773254,
+    "tv_onpolicy_s6304": 0.1780574917793274,
+    "workload": "math"
+  },
+  {
+    "bank": "teacher",
+    "position": 148,
+    "prompt_id": "GSM8K-0028",
+    "tv_offpolicy_s6304": 0.11140681058168411,
+    "tv_onpolicy_s6304": 0.5014147162437439,
+    "workload": "math"
+  },
+  {
+    "bank": "student_onpolicy_s6304",
+    "position": 133,
+    "prompt_id": "GSM8K-0016",
+    "tv_offpolicy_s6304": 0.37563470005989075,
+    "tv_onpolicy_s6304": 0.7639029026031494,
+    "workload": "math"
+  },
+  {
+    "bank": "student_onpolicy_s6304",
+    "position": 64,
+    "prompt_id": "GSM8K-0052",
+    "tv_offpolicy_s6304": 0.3985872268676758,
+    "tv_onpolicy_s6304": 0.7810556888580322,
+    "workload": "math"
+  },
+  {
+    "bank": "student_offpolicy_s6305",
+    "position": 27,
+    "prompt_id": "GSM8K-0018",
+    "tv_offpolicy_s6304": 0.36936843395233154,
+    "tv_onpolicy_s6304": 0.7443696856498718,
+    "workload": "math"
+  },
+  {
+    "bank": "student_onpolicy_s6305",
+    "position": 33,
+    "prompt_id": "GSM8K-0018",
+    "tv_offpolicy_s6304": 0.25900033116340637,
+    "tv_onpolicy_s6304": 0.6274452209472656,
+    "workload": "math"
+  },
+  {
+    "bank": "student_offpolicy_s6305",
+    "position": 163,
+    "prompt_id": "GSM8K-0032",
+    "tv_offpolicy_s6304": 0.18755792081356049,
+    "tv_onpolicy_s6304": 0.5486536026000977,
+    "workload": "math"
+  }
+]

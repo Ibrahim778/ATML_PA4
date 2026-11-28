@@ -131,16 +131,51 @@ def run(cfg, cond, device):
     return res
 
 
+def remeasure(cfg, conds, device):
+    """Re-time every condition back to back in ONE process/container.
+
+    Batch-1 prefill_512 and decode are host/launch-bound, so timings taken in different containers
+    (different host CPUs) are not comparable. Every condition runs the same dense FP16 kernels; this
+    re-applies each compression (cheap: cached calibration stats / AWQ scales) and measures again,
+    keeping the first-run numbers under resources_first_run.
+    """
+    import socket
+    host = socket.gethostname()
+    for c in conds:
+        r = read_json(f"results/task1/cond_{c}.json")
+        if r is None:
+            continue
+        model = load_model(cfg["model_id"], device)
+        stats, _ = load_or_collect(model, cfg, device)
+        apply_condition(model, cfg, stats, c, device)
+        del stats
+        free_cuda()
+        r.setdefault("resources_first_run", r.get("resources"))
+        r["resources"] = measure(model, load_sequences(cfg, "calibration"), cfg, device)
+        r["resources_remeasured"] = {"same_container_for_all_conditions": True, "host": host,
+                                     "order": conds, "env": env_record()}
+        write_json(f"results/task1/cond_{c}.json", r)
+        print(f"[remeasure] {c}: prefill512 {r['resources']['prefill_512']['mean']:.2f} ms, decode64 "
+              f"{r['resources']['decode_64_after_512']['mean']:.1f} ms", flush=True)
+        del model
+        free_cuda()
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", default="configs/task1_compress.yaml")
     p.add_argument("--condition", nargs="*", default=[])
     p.add_argument("--all", action="store_true")
     p.add_argument("--fresh", action="store_true", help="re-run conditions whose result already exists")
+    p.add_argument("--resources-only", action="store_true",
+                   help="re-time all (or the given) existing conditions in this one process")
     a = p.parse_args(argv)
     cfg = load_yaml(a.config)
     device = get_device(cfg)
     conds = CONDITIONS if a.all else a.condition
+    if a.resources_only:
+        remeasure(cfg, conds or CONDITIONS, device)
+        return
     for c in conds:
         assert c in CONDITIONS, c
         if not a.fresh and read_json(f"results/task1/cond_{c}.json"):

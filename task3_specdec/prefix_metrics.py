@@ -32,9 +32,14 @@ def pos_bin(pos, bins):
 
 
 def load_banks(cfg):
-    recs = read_jsonl(course_file(cfg, cfg["data"]["prefix_banks"]))
+    recs = []
     for p in sorted(repo_path("results/task3/banks").glob("*.jsonl.gz")):
         recs += read_jsonl(p)
+    have = {r["bank"] for r in recs}
+    cf = course_file(cfg, cfg["data"]["prefix_banks"])
+    if cf.exists():   # course-generated banks, only for banks we did not regenerate ourselves
+        recs += [r for r in read_jsonl(cf) if r["bank"] not in have]
+    assert {"teacher", "original_draft"} <= {r["bank"] for r in recs}, "run task3_specdec.banks --course"
     groups = defaultdict(list)
     for r in recs:
         groups[(r["bank"], r["prompt_id"])].append(r)

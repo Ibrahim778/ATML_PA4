@@ -69,8 +69,10 @@ def prefix_tables(cfg, nb):
             a = t.groupby("prompt_id")[col].mean()
             b = s.groupby("prompt_id")[col].mean().reindex(a.index)
             ok = a.notna() & b.notna()
+            # KS on per-prompt means: record-level rows repeat each prompt ~48 times (pseudo-replication)
             cons[col] = {"paired_by_prompt": paired_bootstrap_mean_diff(b[ok], a[ok], nb),
-                         "ks": dict(zip(("stat", "p"), map(float, ks_2samp(t[col].dropna(), s[col].dropna()))))}
+                         "ks_prompt_level": dict(zip(("stat", "p"), map(float, ks_2samp(a[ok], b[ok])))),
+                         "n_prompts": int(ok.sum())}
         o = df[(df.bank == "original_draft") & (df.draft == "original")]
         cons["reference_gap_original_draft_bank"] = {
             col: float(o[col].mean() - t[col].mean()) for col in ("target_entropy", "target_logp_next", "source_length")}

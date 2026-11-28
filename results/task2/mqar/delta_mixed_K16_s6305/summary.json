@@ -1,0 +1,113 @@
+{
+  "K": 16,
+  "attn": "delta",
+  "chance_1_over_K": {
+    "K16": 0.0625,
+    "K4": 0.25,
+    "K8": 0.125
+  },
+  "chance_label_space": 0.015625,
+  "env": {
+    "cuda_capability": [
+      12,
+      0
+    ],
+    "cuda_device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "cudnn": 91900,
+    "git_commit": null,
+    "hf_revisions": {
+      "c4": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+      "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "model_base": "8faed761d45a263340a0528343f099c05c9a4323",
+      "model_draft": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "model_target": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3"
+    },
+    "huggingface_hub": "0.36.2",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "time_utc": "2026-11-25T21:16:37Z",
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "transformers": "4.57.1"
+  },
+  "final_train_loss": 2.789417929649353,
+  "n_params": 438856,
+  "regime": "mixed",
+  "run": "delta_mixed_K16",
+  "seed": 6305,
+  "test_acc": {
+    "K16_far": 0.0638427734375,
+    "K16_mixed": 0.0626220703125,
+    "K16_near": 0.062744140625,
+    "K4_far": 0.241455078125,
+    "K4_mixed": 0.255615234375,
+    "K4_near": 0.24072265625,
+    "K8_far": 0.1260986328125,
+    "K8_mixed": 0.12744140625,
+    "K8_near": 0.1241455078125
+  },
+  "test_acc_by_distance_bin": {
+    "K16": {
+      "[0, 32)": 0.06205871423262728,
+      "[128, 256)": 0.06442440490697864,
+      "[32, 64)": 0.06259976403636616,
+      "[64, 128)": 0.05861269238878347
+    },
+    "K4": {
+      "[0, 32)": 0.2413033905768384,
+      "[128, 256)": 0.24569385765355867,
+      "[32, 64)": 0.24183238636363635,
+      "[64, 128)": 0.26838586437440304
+    },
+    "K8": {
+      "[0, 32)": 0.12653865091088135,
+      "[128, 256)": 0.12672848544005205,
+      "[32, 64)": 0.12497908649824327,
+      "[64, 128)": 0.12260365581810076
+    }
+  },
+  "test_eval_seconds": 1.8816704840000966,
+  "theoretical": {
+    "T": 256,
+    "delta": {
+      "state_bytes_per_layer": 16384,
+      "state_floats_per_head": 1024
+    },
+    "dense": {
+      "keys_per_query_max": 256,
+      "pairs_per_head": 32896,
+      "state_bytes_per_layer_at_T": 262144
+    },
+    "dilated": {
+      "keys_per_query_max": 64,
+      "pairs_mean_over_heads": 11344.0,
+      "pairs_per_head_dilated": 8320,
+      "pairs_per_head_local": 14368,
+      "receptive_offsets_dilated_heads": 252,
+      "state_bytes_per_layer_at_T": 259072
+    },
+    "linear": {
+      "state_bytes_per_layer": 16896,
+      "state_floats_per_head": 1056
+    },
+    "receptive_field_2_layers_window": 126,
+    "topk": {
+      "pairs_per_head": 14368,
+      "scores_computed_per_head": 32896,
+      "state_bytes_per_layer_at_T": 262144
+    },
+    "window": {
+      "keys_per_query_max": 64,
+      "pairs_per_head": 14368,
+      "state_bytes_per_layer_at_T": 65536
+    }
+  },
+  "train_peak": {
+    "peak_allocated_bytes": 502561280,
+    "peak_reserved_bytes": 4655677440
+  },
+  "train_seconds": 910.7970884120095,
+  "updates_done": 4500
+}

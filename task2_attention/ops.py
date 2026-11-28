@@ -36,22 +36,23 @@ def dense_attention(q, k, v, causal=True, key_mask=None):
 
 
 def tiled_attention(q, k, v, block_q=128, block_k=128, causal=True):
-    """Online-softmax tiled forward. Accumulates m, l, o in FP32 for every dtype."""
+    """Online-softmax tiled forward. Accumulates m, l, o in FP32 (FP64 if the inputs are FP64)."""
     B, H, L, d = q.shape
     S = k.shape[-2]
     scale = 1.0 / math.sqrt(d)
+    acc = torch.promote_types(q.dtype, torch.float32)
     out = torch.empty_like(q)
     off = S - L
     for i0 in range(0, L, block_q):
         i1 = min(i0 + block_q, L)
-        qi = q[:, :, i0:i1].float() * scale
-        m = torch.full((B, H, i1 - i0, 1), NEG, device=q.device)
-        l = torch.zeros((B, H, i1 - i0, 1), device=q.device)
-        o = torch.zeros((B, H, i1 - i0, d), device=q.device)
+        qi = q[:, :, i0:i1].to(acc) * scale
+        m = torch.full((B, H, i1 - i0, 1), NEG, device=q.device, dtype=acc)
+        l = torch.zeros((B, H, i1 - i0, 1), device=q.device, dtype=acc)
+        o = torch.zeros((B, H, i1 - i0, d), device=q.device, dtype=acc)
         j_end = min(S, i1 + off) if causal else S
         for j0 in range(0, j_end, block_k):
             j1 = min(j0 + block_k, S)
-            s = qi @ k[:, :, j0:j1].float().transpose(-1, -2)
+            s = qi @ k[:, :, j0:j1].to(acc).transpose(-1, -2)
             if causal and j1 - 1 > i0 + off:                          # tile crosses the diagonal
                 qi_idx = torch.arange(i0, i1, device=q.device)[:, None] + off
                 kj_idx = torch.arange(j0, j1, device=q.device)[None, :]
@@ -61,7 +62,7 @@ def tiled_attention(q, k, v, block_q=128, block_k=128, causal=True):
             alpha = torch.exp(m - m_safe)                              # exp(-inf) = 0 on the first tile
             p = torch.exp(s - m_safe)
             l = alpha * l + p.sum(-1, keepdim=True)
-            o = alpha * o + p @ v[:, :, j0:j1].float()
+            o = alpha * o + p @ v[:, :, j0:j1].to(acc)
             m = m_new
         out[:, :, i0:i1] = (o / torch.where(l > 0, l, torch.ones_like(l))).to(q.dtype)
     return out

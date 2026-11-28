@@ -1,4 +1,6 @@
-"""Task 3 prefix banks we must generate ourselves (the course supplies `teacher` and `original_draft`).
+"""Task 3 prefix banks generated with our seeded sampler.
+
+python -m task3_specdec.banks --config configs/task3_specdec.yaml --course      # teacher + original_draft
 
 python -m task3_specdec.banks --config configs/task3_specdec.yaml --spec        # exact_spec_original_gamma4
 python -m task3_specdec.banks --config configs/task3_specdec.yaml --students    # one bank per trained student
@@ -59,6 +61,7 @@ def build(cfg, bank, sampler, gamma, offset, producer, tok, dev):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", default="configs/task3_specdec.yaml")
+    p.add_argument("--course", action="store_true", help="teacher + original_draft banks (course protocol)")
     p.add_argument("--spec", action="store_true")
     p.add_argument("--students", action="store_true")
     a = p.parse_args(argv)
@@ -66,6 +69,17 @@ def main(argv=None):
     dev = get_device(cfg)
     tok = load_tokenizer(cfg["target_id"])
     eos = eos_ids(tok, cfg)
+    if a.course:
+        # The course script's `--prefix-banks` passes generator= to generate(), which transformers 4.57.1
+        # (pinned by the assignment) rejects. We regenerate the two course banks with the SAME prompts,
+        # seeds (6304 + 10007 j, +123 for the draft), cap, sampling settings and position rule, using our
+        # seeded ancestral sampler.
+        for bank, mid, off in (("teacher", cfg["target_id"], 0), ("original_draft", cfg["draft_id"], 123)):
+            m = load_model(mid, dev)
+            build(cfg, bank, SpecSampler(m, None, eos), 0, off,
+                  {"sampler": "ancestral (ours, course protocol)", "model": mid, "revision": model_revision(mid)}, tok, dev)
+            del m
+            free_cuda()
     if a.spec:
         target, draft = load_model(cfg["target_id"], dev), load_model(cfg["draft_id"], dev)
         build(cfg, "exact_spec_original_gamma4", SpecSampler(target, draft, eos), 4, 0,

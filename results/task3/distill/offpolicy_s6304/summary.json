@@ -1,0 +1,57 @@
+{
+  "costs_s": {
+    "optimizer_s": 0.8329502349999984,
+    "student_fwd_bwd_s": 39.333943580000096,
+    "student_rollout_s": 0.0,
+    "teacher_scoring_s": 8.476088586003243
+  },
+  "env": {
+    "cuda_capability": [
+      12,
+      0
+    ],
+    "cuda_device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "cudnn": 91900,
+    "git_commit": null,
+    "hf_revisions": {
+      "c4": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+      "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "model_base": "8faed761d45a263340a0528343f099c05c9a4323",
+      "model_draft": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "model_target": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3"
+    },
+    "huggingface_hub": "0.36.2",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "time_utc": "2026-11-26T18:00:02Z",
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "transformers": "4.57.1"
+  },
+  "mean_response_len": {
+    "math": 177.84615384615384,
+    "short": 14.800590841949779
+  },
+  "method": "offpolicy",
+  "offline_teacher_pool_generation_s": 927.0303230909999,
+  "offline_teacher_pool_note": "pool prepared once and shared by both off-policy seeds",
+  "optimizer_updates": 157,
+  "peak_allocated_bytes": 5224998400,
+  "peak_reserved_bytes": 5538578432,
+  "presentations": 846,
+  "rollout_tokens_generated": 0,
+  "seed": 6304,
+  "skipped_updates": 1,
+  "student_params_total": 495114112,
+  "teacher_params": 1543714304,
+  "teacher_scored_tokens": 40000,
+  "tokens_by_category": {
+    "math": 30000,
+    "short": 10000
+  },
+  "trainable_params": 1081344,
+  "truncated_presentations": 2,
+  "wall_seconds": 49.14267672599999
+}

@@ -1,0 +1,260 @@
+{
+  "c4val": {
+    "N": 50000,
+    "mean_nll": 3.0551744715118407,
+    "n_windows": 177,
+    "ppl": 21.22488834224247
+  },
+  "calibration": {
+    "calibration_forward_seconds": 18.289803191000004,
+    "error_tokens": 2048,
+    "n_sequences": 128,
+    "n_tokens": 65536,
+    "source": "public_locked/c4_calibration_locked.jsonl.gz",
+    "subsample_seed": 6304,
+    "tokens_per_sequence": 512
+  },
+  "compression": {
+    "achieved_sparsity": 0.5,
+    "calib_rel_output_error_mean": 0.02753842794705606,
+    "calib_rel_output_error_pooled": 0.008717550366603983,
+    "compression_seconds": 0.6566086440000021,
+    "kind": "prune",
+    "method": "wanda",
+    "n_eligible": 1310195712,
+    "nnz": 655097856,
+    "target_sparsity": 0.5,
+    "target_zeros": 655097856,
+    "zeros": 655097856
+  },
+  "condition": "wanda_50",
+  "env": {
+    "cuda_capability": [
+      12,
+      0
+    ],
+    "cuda_device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "cudnn": 91900,
+    "git_commit": null,
+    "hf_revisions": {
+      "c4": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+      "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "model_base": "8faed761d45a263340a0528343f099c05c9a4323",
+      "model_draft": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "model_target": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3"
+    },
+    "huggingface_hub": "0.36.2",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "time_utc": "2026-11-25T13:19:23Z",
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "transformers": "4.57.1"
+  },
+  "eval_seconds": 20.234983285,
+  "hellaswag": {
+    "acc": 0.427,
+    "acc_norm": 0.5805,
+    "n": 2000,
+    "subset": "full_2000",
+    "task_version": "lm-eval-harness hellaswag v1 formatting (reimplemented), zero-shot, Rowan/hellaswag validation"
+  },
+  "hellaswag_diag512": {
+    "acc": 0.408203125,
+    "acc_norm": 0.5390625,
+    "n": 512
+  },
+  "load_seconds": 0.9582317530000068,
+  "provenance": {
+    "attn_implementation": "sdpa",
+    "dtype": "torch.float16",
+    "model_id": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "tokenizer": "Qwen/Qwen2.5-1.5B"
+  },
+  "resources": {
+    "batch_size": 1,
+    "decode_64_after_512": {
+      "max": 514.154099999999,
+      "mean": 505.5712360000001,
+      "median": 506.82300999999796,
+      "min": 497.7120880000001,
+      "ms_per_token_mean": 7.899550562500002,
+      "n": 5,
+      "peak_allocated_bytes": 3270016512,
+      "peak_reserved_bytes": 4171235328,
+      "std": 7.63718867559817,
+      "unit": "ms"
+    },
+    "dtype": "float16",
+    "path": "dense FP16 (no sparse / low-bit kernels)",
+    "prefill_2048": {
+      "max": 27.836032999999816,
+      "mean": 27.771524999998576,
+      "median": 27.75278299999684,
+      "min": 27.7407029999992,
+      "n": 5,
+      "peak_allocated_bytes": 3785797120,
+      "peak_reserved_bytes": 4171235328,
+      "std": 0.040598681259596245,
+      "unit": "ms"
+    },
+    "prefill_512": {
+      "max": 10.84600499999766,
+      "mean": 10.417106999999248,
+      "median": 10.226924999997777,
+      "min": 10.13126499999828,
+      "n": 5,
+      "peak_allocated_bytes": 3270016512,
+      "peak_reserved_bytes": 3489660928,
+      "std": 0.3468676471240577,
+      "unit": "ms"
+    }
+  },
+  "resources_first_run": {
+    "batch_size": 1,
+    "decode_64_after_512": {
+      "max": 893.3118619999902,
+      "mean": 878.4042015999945,
+      "median": 873.9944280000032,
+      "min": 872.517232000007,
+      "ms_per_token_mean": 13.725065649999914,
+      "n": 5,
+      "peak_allocated_bytes": 3270016512,
+      "peak_reserved_bytes": 35412508672,
+      "std": 8.827571618353383,
+      "unit": "ms"
+    },
+    "dtype": "float16",
+    "path": "dense FP16 (no sparse / low-bit kernels)",
+    "prefill_2048": {
+      "max": 29.405633999999736,
+      "mean": 29.06288780000068,
+      "median": 29.01364300001319,
+      "min": 28.915047999987564,
+      "n": 5,
+      "peak_allocated_bytes": 3785272832,
+      "peak_reserved_bytes": 35412508672,
+      "std": 0.19894541127812898,
+      "unit": "ms"
+    },
+    "prefill_512": {
+      "max": 15.959651999992275,
+      "mean": 15.694485399995983,
+      "median": 15.653694000008045,
+      "min": 15.574557000007871,
+      "n": 5,
+      "peak_allocated_bytes": 3270016512,
+      "peak_reserved_bytes": 35412508672,
+      "std": 0.1546838149780314,
+      "unit": "ms"
+    }
+  },
+  "resources_remeasured": {
+    "env": {
+      "cuda_capability": [
+        12,
+        0
+      ],
+      "cuda_device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "cudnn": 91900,
+      "git_commit": null,
+      "hf_revisions": {
+        "c4": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+        "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+        "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+        "model_base": "8faed761d45a263340a0528343f099c05c9a4323",
+        "model_draft": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "model_target": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3"
+      },
+      "huggingface_hub": "0.36.2",
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "time_utc": "2026-11-25T20:00:35Z",
+      "torch": "2.11.0+cu128",
+      "torch_cuda": "12.8",
+      "transformers": "4.57.1"
+    },
+    "host": "modal",
+    "order": [
+      "fp16",
+      "mag_25",
+      "mag_50",
+      "mag_75",
+      "wanda_25",
+      "wanda_50",
+      "wanda_75",
+      "wanda24_50",
+      "p3_50",
+      "p3_75",
+      "q1_int8",
+      "q1_int4",
+      "q1_int3",
+      "q2_int8",
+      "q2_int4",
+      "q2_int3",
+      "q3_int4budget",
+      "q3_int3budget"
+    ],
+    "same_container_for_all_conditions": true
+  },
+  "storage": {
+    "dense_fp16_eligible_bytes": 2620391424,
+    "dense_fp16_total_bytes": 3087428608,
+    "effective_nonzero_fraction": 0.5,
+    "effective_nonzeros": 655097856,
+    "eligible_report": {
+      "n_eligible_matrices": 196,
+      "n_eligible_weights": 1310195712,
+      "n_layers": 28,
+      "n_total_params_dedup": 1543714304,
+      "n_uncompressed_params": 233518592,
+      "shapes": {
+        "down_proj": [
+          1536,
+          8960
+        ],
+        "gate_proj": [
+          8960,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          1536
+        ],
+        "q_proj": [
+          1536,
+          1536
+        ],
+        "up_proj": [
+          8960,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ]
+      },
+      "tied_embeddings": true,
+      "uncompressed_bytes_fp16": 467037184
+    },
+    "nominal_bits_per_weight": 16,
+    "sparse16_eligible_bytes": 1473970176,
+    "sparse16_format": "1 mask bit per eligible weight (byte-aligned per matrix) + 16 bits per nonzero",
+    "sparse16_total_bytes": 1941007360,
+    "uncompressed_bytes_fp16": 467037184
+  },
+  "wikitext": {
+    "N": 50000,
+    "mean_nll": 3.2385651569747926,
+    "n_windows": 437,
+    "ppl": 25.49711113631578
+  }
+}

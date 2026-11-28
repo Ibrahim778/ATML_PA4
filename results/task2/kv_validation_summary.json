@@ -1,0 +1,38 @@
+{
+  "all_finite": 1.0,
+  "context_tokens": {
+    "by_target": {
+      "2048": 2627.722222222222,
+      "4096": 5216.855555555556
+    },
+    "max": 5243,
+    "min": 2605
+  },
+  "fp16_accuracy_by_cell": {
+    "2048_end_d0": 1.0,
+    "2048_end_d2": 1.0,
+    "2048_end_d8": 1.0,
+    "2048_middle_d0": 1.0,
+    "2048_middle_d2": 1.0,
+    "2048_middle_d8": 1.0,
+    "2048_start_d0": 1.0,
+    "2048_start_d2": 1.0,
+    "2048_start_d8": 1.0,
+    "4096_end_d0": 1.0,
+    "4096_end_d2": 1.0,
+    "4096_end_d8": 1.0,
+    "4096_middle_d0": 1.0,
+    "4096_middle_d2": 1.0,
+    "4096_middle_d8": 1.0,
+    "4096_start_d0": 1.0,
+    "4096_start_d2": 1.0,
+    "4096_start_d8": 1.0
+  },
+  "hf_generate_agreement": 1.0,
+  "n": 180,
+  "q_recompute_max_abs_err": 0.0027556419372558594,
+  "retain100_max_abs_logit_diff": 0.0,
+  "retain100_same_generation": 1.0,
+  "split_vs_full_max_abs": 0.10546875,
+  "split_vs_full_same_argmax": 1.0
+}

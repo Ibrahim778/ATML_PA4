@@ -1,0 +1,142 @@
+{
+  "T1024": {
+    "T": 1024,
+    "delta": {
+      "state_bytes_per_layer": 16384,
+      "state_floats_per_head": 1024
+    },
+    "dense": {
+      "keys_per_query_max": 1024,
+      "pairs_per_head": 524800,
+      "state_bytes_per_layer_at_T": 1048576
+    },
+    "dilated": {
+      "keys_per_query_max": 64,
+      "pairs_mean_over_heads": 60496.0,
+      "pairs_per_head_dilated": 57472,
+      "pairs_per_head_local": 63520,
+      "receptive_offsets_dilated_heads": 252,
+      "state_bytes_per_layer_at_T": 259072
+    },
+    "linear": {
+      "state_bytes_per_layer": 16896,
+      "state_floats_per_head": 1056
+    },
+    "receptive_field_2_layers_window": 126,
+    "topk": {
+      "pairs_per_head": 63520,
+      "scores_computed_per_head": 524800,
+      "state_bytes_per_layer_at_T": 1048576
+    },
+    "window": {
+      "keys_per_query_max": 64,
+      "pairs_per_head": 63520,
+      "state_bytes_per_layer_at_T": 65536
+    }
+  },
+  "T256": {
+    "T": 256,
+    "delta": {
+      "state_bytes_per_layer": 16384,
+      "state_floats_per_head": 1024
+    },
+    "dense": {
+      "keys_per_query_max": 256,
+      "pairs_per_head": 32896,
+      "state_bytes_per_layer_at_T": 262144
+    },
+    "dilated": {
+      "keys_per_query_max": 64,
+      "pairs_mean_over_heads": 11344.0,
+      "pairs_per_head_dilated": 8320,
+      "pairs_per_head_local": 14368,
+      "receptive_offsets_dilated_heads": 252,
+      "state_bytes_per_layer_at_T": 259072
+    },
+    "linear": {
+      "state_bytes_per_layer": 16896,
+      "state_floats_per_head": 1056
+    },
+    "receptive_field_2_layers_window": 126,
+    "topk": {
+      "pairs_per_head": 14368,
+      "scores_computed_per_head": 32896,
+      "state_bytes_per_layer_at_T": 262144
+    },
+    "window": {
+      "keys_per_query_max": 64,
+      "pairs_per_head": 14368,
+      "state_bytes_per_layer_at_T": 65536
+    }
+  },
+  "T4096": {
+    "T": 4096,
+    "delta": {
+      "state_bytes_per_layer": 16384,
+      "state_floats_per_head": 1024
+    },
+    "dense": {
+      "keys_per_query_max": 4096,
+      "pairs_per_head": 8390656,
+      "state_bytes_per_layer_at_T": 4194304
+    },
+    "dilated": {
+      "keys_per_query_max": 64,
+      "pairs_mean_over_heads": 257104.0,
+      "pairs_per_head_dilated": 254080,
+      "pairs_per_head_local": 260128,
+      "receptive_offsets_dilated_heads": 252,
+      "state_bytes_per_layer_at_T": 259072
+    },
+    "linear": {
+      "state_bytes_per_layer": 16896,
+      "state_floats_per_head": 1056
+    },
+    "receptive_field_2_layers_window": 126,
+    "topk": {
+      "pairs_per_head": 260128,
+      "scores_computed_per_head": 8390656,
+      "state_bytes_per_layer_at_T": 4194304
+    },
+    "window": {
+      "keys_per_query_max": 64,
+      "pairs_per_head": 260128,
+      "state_bytes_per_layer_at_T": 65536
+    }
+  },
+  "T8192": {
+    "T": 8192,
+    "delta": {
+      "state_bytes_per_layer": 16384,
+      "state_floats_per_head": 1024
+    },
+    "dense": {
+      "keys_per_query_max": 8192,
+      "pairs_per_head": 33558528,
+      "state_bytes_per_layer_at_T": 8388608
+    },
+    "dilated": {
+      "keys_per_query_max": 64,
+      "pairs_mean_over_heads": 519248.0,
+      "pairs_per_head_dilated": 516224,
+      "pairs_per_head_local": 522272,
+      "receptive_offsets_dilated_heads": 252,
+      "state_bytes_per_layer_at_T": 259072
+    },
+    "linear": {
+      "state_bytes_per_layer": 16896,
+      "state_floats_per_head": 1056
+    },
+    "receptive_field_2_layers_window": 126,
+    "topk": {
+      "pairs_per_head": 522272,
+      "scores_computed_per_head": 33558528,
+      "state_bytes_per_layer_at_T": 8388608
+    },
+    "window": {
+      "keys_per_query_max": 64,
+      "pairs_per_head": 522272,
+      "state_bytes_per_layer_at_T": 65536
+    }
+  }
+}

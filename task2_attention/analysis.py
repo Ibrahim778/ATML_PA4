@@ -59,8 +59,8 @@ def kv(cfg):
     cols = ["correct", "nll_ref_answer", "post_prefill_kl", "tf_kl_mean", "fraction_of_fp16_bytes", "context_bytes",
             "decode_component_bytes", "total_live_cache_bytes", "compress_s", "scoring_s", "suffix_s", "decode_s",
             "context_prefill_s", "peak_allocated_bytes"]
-    if "evidence_retained_frac" in df:
-        cols.append("evidence_retained_frac")
+    cols += [c for c in ("evidence_retained_frac", "recon_rel_err_K", "recon_rel_err_V", "key_channel_outlier_ratio_mean")
+             if c in df]
     main = df.groupby("method")[cols].mean()
     main["acc_given_fp16_correct"] = df[df.fp16_correct == 1].groupby("method").correct.mean()
     main["n_prompts"] = df.groupby("method").id.nunique()
@@ -86,10 +86,10 @@ def kv(cfg):
         "retain100_max_abs_logit_diff": float(v.retain100_max_abs_logit_diff.max()),
         "all_finite": float(v.all_finite.mean()), "q_recompute_max_abs_err": float(v.q_recompute_max_abs_err_vs_sdpa.max()),
         "hf_generate_agreement": float(v.hf_generate_same_as_split.dropna().mean()) if "hf_generate_same_as_split" in v else None,
-        "fp16_accuracy_by_cell": df[df.method == "fp16"].groupby(["target_tokens", "position", "distractors"]).correct.mean()
-        .rename(lambda x: str(x)).to_dict(),
+        "fp16_accuracy_by_cell": {f"{L}_{pos}_d{d}": float(v) for (L, pos, d), v in
+                                  df[df.method == "fp16"].groupby(["target_tokens", "position", "distractors"]).correct.mean().items()},
         "context_tokens": {"min": int(df.context_tokens.min()), "max": int(df.context_tokens.max()),
-                           "by_target": df.groupby("target_tokens").context_tokens.mean().to_dict()}})
+                           "by_target": {str(k): float(v) for k, v in df.groupby("target_tokens").context_tokens.mean().items()}}})
 
 
 def main(argv=None):

@@ -150,6 +150,7 @@ def load_model(model_id, device, dtype=torch.float16, attn="sdpa", path=None):
     kw = {} if path else {"revision": model_revision(model_id)}
     # torch_dtype (not dtype) is the keyword the course setup script uses with transformers 4.57.1
     m = AutoModelForCausalLM.from_pretrained(src, torch_dtype=dtype, attn_implementation=attn, **kw)
+    m.requires_grad_(False)          # frozen everywhere (LoRA adapters added later are trainable)
     return m.to(device).eval()
 
 

@@ -1,0 +1,182 @@
+{
+  "hybrid_minus_fp16": {
+    "accuracy": {
+      "ci_high": 0.0,
+      "ci_low": -0.016666666666666666,
+      "diff": -0.005555555555555556,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.736
+    },
+    "nll_ref_answer": {
+      "ci_high": 0.06517034406120929,
+      "ci_low": 0.0023691079032283195,
+      "diff": 0.024101715362242735,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    }
+  },
+  "hybrid_minus_int4_ck_tv": {
+    "accuracy": {
+      "ci_high": 0.0,
+      "ci_low": -0.016666666666666666,
+      "diff": -0.005555555555555556,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.736
+    },
+    "nll_ref_answer": {
+      "ci_high": 0.06098528537574455,
+      "ci_low": -0.0009943707416358747,
+      "diff": 0.020614247783265052,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.115
+    }
+  },
+  "hybrid_minus_question_aware": {
+    "accuracy": {
+      "ci_high": 0.0,
+      "ci_low": -0.016666666666666666,
+      "diff": -0.005555555555555556,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.736
+    },
+    "nll_ref_answer": {
+      "ci_high": 0.06544491522621683,
+      "ci_low": 0.002348683392849327,
+      "diff": 0.02426692612967195,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    }
+  },
+  "int4_ck_tv_minus_fp16": {
+    "accuracy": {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "diff": 0.0,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 1.0
+    },
+    "nll_ref_answer": {
+      "ci_high": 0.005034331736838389,
+      "ci_low": 0.0022362696937529513,
+      "diff": 0.003487467578977683,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    }
+  },
+  "int4_ck_tv_minus_int4_tokenwise": {
+    "accuracy": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "diff": 1.0,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    },
+    "nll_ref_answer": {
+      "ci_high": -21.467525955049624,
+      "ci_low": -22.786332907873284,
+      "diff": -22.122861361671596,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    }
+  },
+  "int4_tokenwise_minus_fp16": {
+    "accuracy": {
+      "ci_high": -1.0,
+      "ci_low": -1.0,
+      "diff": -1.0,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    },
+    "nll_ref_answer": {
+      "ci_high": 22.790177678162554,
+      "ci_low": 21.471686684974767,
+      "diff": 22.126348829250574,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    }
+  },
+  "question_aware_minus_fp16": {
+    "accuracy": {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "diff": 0.0,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 1.0
+    },
+    "nll_ref_answer": {
+      "ci_high": 0.0007724092995421306,
+      "ci_low": -0.000981017407923193,
+      "diff": -0.00016521076742921853,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.652
+    }
+  },
+  "question_aware_minus_int4_ck_tv": {
+    "accuracy": {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "diff": 0.0,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 1.0
+    },
+    "nll_ref_answer": {
+      "ci_high": -0.002379392661314341,
+      "ci_low": -0.005007605232777779,
+      "diff": -0.0036526783464069013,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    }
+  },
+  "question_aware_minus_sink_recent": {
+    "accuracy": {
+      "ci_high": 0.7333333333333333,
+      "ci_low": 0.5944444444444444,
+      "diff": 0.6666666666666666,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    },
+    "nll_ref_answer": {
+      "ci_high": -8.14712046715919,
+      "ci_low": -10.15401540341444,
+      "diff": -9.16170539861035,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    }
+  },
+  "sink_recent_minus_fp16": {
+    "accuracy": {
+      "ci_high": -0.5944444444444444,
+      "ci_low": -0.7333333333333333,
+      "diff": -0.6666666666666666,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    },
+    "nll_ref_answer": {
+      "ci_high": 10.153281571428591,
+      "ci_low": 8.1470387466471,
+      "diff": 9.16154018784292,
+      "n": 180,
+      "n_boot": 2000,
+      "p_two_sided": 0.0
+    }
+  }
+}

@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- ATML PA4 ----
+# raw data, course data clone, caches, checkpoints (never commit)
+data/
+outputs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.npy
+*.npz
+.DS_Store
+# keep committed: ids/, results/, report/
+!ids/
+!results/
+!report/

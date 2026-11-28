@@ -1,0 +1,50 @@
+{
+  "p3_50_vs_wanda_50": {
+    "calib_err_selected": 0.008744086573743723,
+    "calib_err_uniform": 0.008717550366603983,
+    "dev_improves": true,
+    "dev_nll_selected": 2.817604199314304,
+    "dev_nll_uniform": 2.8372367963398974,
+    "heldout_c4_nll_improves": true,
+    "heldout_wikitext_nll_improves": true
+  },
+  "p3_75_vs_wanda_75": {
+    "calib_err_selected": 0.03588197396230443,
+    "calib_err_uniform": 0.03621960018086651,
+    "dev_improves": true,
+    "dev_nll_selected": 5.515596214339225,
+    "dev_nll_uniform": 10.334916743746943,
+    "heldout_c4_nll_improves": true,
+    "heldout_wikitext_nll_improves": true
+  },
+  "prune": {
+    "c4_nll": 0.9833333333333333,
+    "hs512_acc_norm": -1.0,
+    "n_conditions": 9,
+    "wikitext_nll": 0.9833333333333333
+  },
+  "q3_int3budget_vs_q2_int3": {
+    "calib_err_selected": 0.010445433786664049,
+    "calib_err_uniform": 0.009452899752655135,
+    "dev_improves": false,
+    "dev_nll_selected": 2.9237361542166096,
+    "dev_nll_uniform": 2.8314504007537304,
+    "heldout_c4_nll_improves": false,
+    "heldout_wikitext_nll_improves": false
+  },
+  "q3_int4budget_vs_q2_int4": {
+    "calib_err_selected": 0.001751439593048493,
+    "calib_err_uniform": 0.00207696706769395,
+    "dev_improves": false,
+    "dev_nll_selected": 2.626826097820603,
+    "dev_nll_uniform": 2.5756022533558585,
+    "heldout_c4_nll_improves": false,
+    "heldout_wikitext_nll_improves": false
+  },
+  "quant": {
+    "c4_nll": 0.9047619047619048,
+    "hs512_acc_norm": -0.7784570702436182,
+    "n_conditions": 8,
+    "wikitext_nll": 0.9047619047619048
+  }
+}

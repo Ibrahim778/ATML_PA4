@@ -1,0 +1,14 @@
+{
+  "eos_fraction": {
+    "math": 0.244,
+    "short": 0.7483333333333333
+  },
+  "generation_seconds": 927.0303230909999,
+  "n_responses": 1700,
+  "peak_allocated_bytes": 3160443904,
+  "peak_reserved_bytes": 3579838464,
+  "tokens": {
+    "math": 89767,
+    "short": 17655
+  }
+}

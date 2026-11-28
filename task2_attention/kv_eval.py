@@ -26,7 +26,7 @@ import torch
 import torch.nn.functional as F
 
 from common.io import course_file, load_yaml, read_jsonl, repo_path, write_json, write_jsonl
-from common.runtime import env_record, get_device, load_model, load_tokenizer, model_provenance, peak_mem, reset_peak, set_seed, sync
+from common.runtime import env_record, free_cuda, get_device, load_model, load_tokenizer, model_provenance, peak_mem, reset_peak, set_seed, sync
 from task2_attention import kv_cache as K
 
 
@@ -45,6 +45,21 @@ def prepare(tok, case, marker):
     evid = [i for i, (a, b) in enumerate(offs) if a < ee and b > es]
     assert evid and max(evid) < L
     return ids, L, evid
+
+
+def rel_err(x_hat, x):
+    """Relative Frobenius reconstruction error ||x_hat - x|| / ||x|| (FP32)."""
+    x = x.float()
+    return ((x_hat.float() - x).norm() / x.norm().clamp(min=1e-12)).item()
+
+
+def key_outliers(ctx_cache):
+    """Per layer: max over channels of mean |K| divided by the median channel (explains per-token K failure)."""
+    out = []
+    for k, _ in K.cache_tensors(ctx_cache):
+        ch = k.float().abs().mean(dim=(0, 2)).flatten()          # (H_kv * d_h,)
+        out.append((ch.max() / ch.median().clamp(min=1e-12)).item())
+    return out
 
 
 def kl(p_logits, q_logits):
@@ -95,13 +110,17 @@ def compress(method, ctx_cache, L, scores, cfg, C, n_layers, budget):
     elif method in ("int4_tokenwise", "int4_ck_tv"):
         lay = "token" if method == "int4_tokenwise" else "channel"
         Lq = (L // K.G) * K.G
-        kv, nbytes = [], 0
+        kv, nbytes, rk, rv = [], 0, [], []
         for k, v in K.cache_tensors(ctx_cache):
             if Lq:
                 kh, vh, nb = K.quantize_block(k[:, :, :Lq], v[:, :, :Lq], kc["ref_bits"], lay)
+                rk.append(rel_err(kh, k[:, :, :Lq]))
+                rv.append(rel_err(vh, v[:, :, :Lq]))
                 k, v = torch.cat([kh, k[:, :, Lq:]], 2), torch.cat([vh, v[:, :, Lq:]], 2)
                 nbytes += nb
             kv.append((k.clone(), v.clone()))
+        info.update(recon_rel_err_K=sum(rk) / max(1, len(rk)), recon_rel_err_V=sum(rv) / max(1, len(rv)),
+                    recon_rel_err_K_by_layer=rk, recon_rel_err_V_by_layer=rv)
         nbytes += K.bytes_fp16(C, L - Lq)
         assert nbytes == K.bytes_quant(C, L, kc["ref_bits"]), (nbytes, K.bytes_quant(C, L, kc["ref_bits"]))
         cache = K.make_cache(kv)
@@ -110,7 +129,7 @@ def compress(method, ctx_cache, L, scores, cfg, C, n_layers, budget):
     elif method == "hybrid":
         n_f, est = K.hybrid_fp16_count(C, n_layers, L, budget, kc["hybrid_bits"], kc["sink"] + kc["recent"])
         keeps = [K.ranked_set(scores[l], n_f, kc["sink"], kc["recent"]) for l in range(n_layers)]
-        kv, nbytes = [], 0
+        kv, nbytes, rk, rv = [], 0, [], []
         for (k, v), keep in zip(K.cache_tensors(ctx_cache), keeps):
             low = torch.ones(L, dtype=torch.bool, device=k.device)
             low[keep] = False
@@ -119,12 +138,16 @@ def compress(method, ctx_cache, L, scores, cfg, C, n_layers, budget):
             if li.numel():
                 assert li.numel() % K.G == 0
                 kh, vh, nb = K.quantize_block(k[:, :, li], v[:, :, li], kc["hybrid_bits"], "channel")
+                rk.append(rel_err(kh, k[:, :, li]))
+                rv.append(rel_err(vh, v[:, :, li]))
                 k[:, :, li], v[:, :, li] = kh, vh
                 nbytes += nb
             kv.append((k, v))
         nbytes += K.bytes_fp16(C, n_f) + K.bitmask_bytes(n_layers, L)
         assert nbytes == est and nbytes <= budget
         cache = K.make_cache(kv)
+        info.update(recon_rel_err_K=sum(rk) / max(1, len(rk)), recon_rel_err_V=sum(rv) / max(1, len(rv)),
+                    recon_note="INT2 low-precision positions only")
         info.update(context_bytes=nbytes, n_fp16_positions=n_f, n_int2_positions=L - n_f,
                     index_bytes=K.bitmask_bytes(n_layers, L), keep_sets=keeps)
     else:
@@ -168,6 +191,7 @@ def run_after_context(model, cache, abs_L, suffix, gold, eos, max_new, requant, 
     return {"gen_ids": out, "nll_ref_answer": nll, "finite": finite, **t}, last, tf_logits
 
 
+@torch.no_grad()      # without this the prefill builds an autograd graph that the cache keeps alive
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", default="configs/task2_attention.yaml")
@@ -207,11 +231,15 @@ def main(argv=None):
                 "target_tokens": case["target_tokens"], "position": case["position"], "distractors": case["distractors"],
                 "code": case["code"], "budget_bytes": budget, "fp16_context_bytes": K.bytes_fp16(C, L),
                 "n_evidence_tokens": len(evid)}
-        # ---- shared context prefill
+        # ---- shared context prefill (gc first: tensors from the previous prompt can sit in reference
+        # cycles and would otherwise inflate every peak-memory reading; only the last logit is kept)
+        free_cuda()
         reset_peak(); sync(); t0 = time.perf_counter()
-        ctx_cache = model(input_ids=ctx, use_cache=True).past_key_values
+        ctx_cache = model(input_ids=ctx, use_cache=True, logits_to_keep=1).past_key_values
         sync(); prefill_s = time.perf_counter() - t0
         prefill_peak = peak_mem()
+        base["key_channel_outlier_ratio_by_layer"] = key_outliers(ctx_cache)
+        base["key_channel_outlier_ratio_mean"] = sum(base["key_channel_outlier_ratio_by_layer"]) / nl
         # ---- reference suffix pass + question-aware scoring (queries captured by hooks)
         ref = K.clone_cache(ctx_cache)
         cap = K.QueryCapture(model)
@@ -223,6 +251,7 @@ def main(argv=None):
         del cap, ref, o_ref
         rows, ref_last, ref_tf, ref_gen = [], None, None, None
         for m in kc["methods"]:
+            free_cuda()
             reset_peak(); sync(); t0 = time.perf_counter()
             cache, info, rq = compress(m, ctx_cache, L, scores, cfg, C, nl, budget)
             sync(); comp_s = time.perf_counter() - t0

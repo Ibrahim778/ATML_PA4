@@ -43,8 +43,7 @@ def steps(task):
         return [
             Step("fetch_public", "scripts.fetch_data", ["--public"],
                  exists("data/atml-pa4-datasets/data/public_locked/wikitext2_test_windows_locked.jsonl.gz"), gpu=False),
-            Step("fetch_prefix_banks", "scripts.fetch_data", ["--prefix-banks"],
-                 exists("data/atml-pa4-datasets/data/prefix_banks/prefix_banks_locked.jsonl.gz")),
+            # (course `--prefix-banks` fails under transformers 4.57.1; task 3 step bank_course replaces it)
             Step("check_data", "scripts.fetch_data", ["--check"], lambda: False, gpu=False),
             Step("record_env", "scripts.record_env", ["--tag", "modal"], exists("results/env_modal.json")),
         ]
@@ -57,6 +56,9 @@ def steps(task):
                       lambda: all(os.path.exists(repo_path(f"results/task1/alloc_{c}.json")) for c in late))]
                 + [Step(f"cond_{c}", "task1_compress.run", ["--config", C1, "--condition", c],
                         exists(f"results/task1/cond_{c}.json"), fresh=True) for c in early + late]
+                + [Step("remeasure", "task1_compress.run", ["--config", C1, "--resources-only"],
+                        lambda: all((read_json(f"results/task1/cond_{c}.json") or {}).get("resources_remeasured")
+                                    for c in early + late))]
                 + [Step("analysis", "task1_compress.analysis", ["--config", C1], lambda: False, gpu=False)])
     if task == 2:
         cfg = load_yaml(C2)
@@ -74,6 +76,8 @@ def steps(task):
         cfg = load_yaml(C3)
         names = [f"{m}_s{s}" for m in cfg["distill"]["methods"] for s in cfg["distill"]["seeds"]]
         return ([Step("validate", "task3_specdec.validate", ["--config", C3], exists("results/task3/sampler_validation.json")),
+                 Step("bank_course", "task3_specdec.banks", ["--config", C3, "--course"],
+                      lambda: exists("results/task3/banks/teacher.jsonl.gz")() and exists("results/task3/banks/original_draft.jsonl.gz")()),
                  Step("teacher_pool", "task3_specdec.distill", ["--config", C3, "--prepare-pool"], exists("outputs/task3/teacher_pool.jsonl"))]
                 + [Step(f"distill_{nm}", "task3_specdec.distill",
                         ["--config", C3, "--method", nm.split("_s")[0], "--seed", nm.split("_s")[1]],
