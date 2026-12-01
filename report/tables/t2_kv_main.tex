@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Exact match & Ref.-answer NLL & Logit KL & Evidence kept & Frac. FP16 bytes \\
+\midrule
+FP16 (full) & 1.000 & 0.005 & 0.0000 & -- & 1.000 \\
+Sink + recent & 0.333 & 9.166 & 2.0963 & 0.333 & 0.287 \\
+Question-aware & 1.000 & 0.005 & 0.0007 & 0.956 & 0.287 \\
+INT4 token-wise & 0.000 & 22.131 & 5.6061 & -- & 0.287 \\
+INT4 ch-K/tok-V & 1.000 & 0.008 & 0.0025 & -- & 0.287 \\
+FP16 + INT2 hybrid & 0.994 & 0.029 & 0.0039 & 0.916 & 0.278 \\
+\bottomrule
+\end{tabular}
+\caption{KV-cache methods at the matched INT4 budget (180 prompts; FP16 reference correct on all, so conditional accuracy equals exact match). Evidence kept = fraction of gold evidence tokens stored in FP16.}
+\label{tab:t2_kv_main}
+\end{table}

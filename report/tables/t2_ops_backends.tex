@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Method & FP16 & FP32 \\
+\midrule
+dense & ok & ok \\
+tiled\_128 & ok; fwd only at L=8192 & ok; fwd only at L=8192 \\
+sdpa\_default & ok & ok \\
+sdpa\_flash\_attention & ok & unsupported \\
+sdpa\_efficient\_attention & ok & ok \\
+sdpa\_cudnn\_attention & ok & unsupported \\
+sdpa\_math & ok & ok \\
+\bottomrule
+\end{tabular}
+\caption{Attention operators by dtype: run status and skipped backward passes. Errors are measured against the dense FP32 reference, computed up to L=4096. Default SDPA dispatch (profiler): FP16, L=1024: FLASH\_ATTENTION; FP16, L=8192: FLASH\_ATTENTION; FP32, L=1024: EFFICIENT\_ATTENTION; FP32, L=8192: EFFICIENT\_ATTENTION.}
+\label{tab:t2_ops_backends}
+\end{table}

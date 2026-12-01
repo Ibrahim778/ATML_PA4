@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Prefill s & Scoring s & Compress s & Decode s & Peak alloc. GiB \\
+\midrule
+FP16 (full) & 0.144 & 0.000 & 0.005 & 0.074 & 3.35 \\
+Sink + recent & 0.144 & 0.000 & 0.012 & 0.074 & 3.11 \\
+Question-aware & 0.144 & 0.012 & 0.013 & 0.074 & 3.12 \\
+INT4 token-wise & 0.144 & 0.000 & 0.031 & 0.119 & 3.36 \\
+INT4 ch-K/tok-V & 0.144 & 0.000 & 0.030 & 0.075 & 3.36 \\
+FP16 + INT2 hybrid & 0.144 & 0.012 & 0.037 & 0.074 & 3.36 \\
+\bottomrule
+\end{tabular}
+\caption{Mean per-prompt time and peak allocated GPU memory. Compression happens after the full prefill, so prefill time is identical for all methods.}
+\label{tab:t2_kv_e2e_cost}
+\end{table}

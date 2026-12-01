@@ -119,7 +119,7 @@ python -m task3_specdec.analysis     --config configs/task3_specdec.yaml
 
 ### Figures and tests
 ```bash
-python -m scripts.make_figures --task all     # report/figures/*.pdf from results/
+python -m scripts.make_figures --task all     # report/figures/*.png from results/
 python -m pytest -q tests                     # tiny random Qwen2 models; no downloads
 ```
 

@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{rrlrrrrr}
+\toprule
+B & L & Layout & Serialized MiB & GPU alloc. MiB & Pack ms & Unpack ms & Decode step ms \\
+\midrule
+1 & 2048 & FP16 (full) & 56.0 & 56.0 & -- & -- & 10.12 \\
+1 & 2048 & INT4 token-wise & 15.8 & 15.8 & 7.40 & 4.19 & 15.69 \\
+1 & 2048 & INT4 ch-K/tok-V & 15.8 & 15.8 & 7.67 & 4.22 & 15.46 \\
+1 & 2048 & INT2 ch-K/tok-V & 8.8 & 8.8 & 7.67 & 4.22 & 15.59 \\
+\midrule
+1 & 4096 & FP16 (full) & 112.0 & 112.0 & -- & -- & 10.24 \\
+1 & 4096 & INT4 token-wise & 31.5 & 31.5 & 7.47 & 4.25 & 15.55 \\
+1 & 4096 & INT4 ch-K/tok-V & 31.5 & 31.5 & 7.71 & 4.26 & 15.53 \\
+1 & 4096 & INT2 ch-K/tok-V & 17.5 & 17.5 & 7.73 & 4.25 & 15.85 \\
+\midrule
+8 & 2048 & FP16 (full) & 448.0 & 448.0 & -- & -- & 10.56 \\
+8 & 2048 & INT4 token-wise & 126.0 & 135.9 & 8.35 & 4.19 & 15.88 \\
+8 & 2048 & INT4 ch-K/tok-V & 126.0 & 135.9 & 10.96 & 4.23 & 15.97 \\
+8 & 2048 & INT2 ch-K/tok-V & 70.0 & 70.0 & 10.94 & 4.26 & 16.28 \\
+\midrule
+8 & 4096 & FP16 (full) & 896.0 & 896.0 & -- & -- & 10.60 \\
+8 & 4096 & INT4 token-wise & 252.0 & 252.0 & 16.71 & 7.38 & 17.93 \\
+8 & 4096 & INT4 ch-K/tok-V & 252.0 & 252.0 & 21.69 & 7.13 & 18.63 \\
+8 & 4096 & INT2 ch-K/tok-V & 140.0 & 148.9 & 21.31 & 6.81 & 17.99 \\
+\bottomrule
+\end{tabular}
+\caption{Packed-cache benchmark (10 warmed-up, synchronised repetitions). Quantized caches are dequantized to FP16 before SDPA, so the decode step includes unpacking and a temporary FP16 copy of the cache.}
+\label{tab:t2_kv_systems}
+\end{table}

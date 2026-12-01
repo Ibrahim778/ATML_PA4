@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Attention & Pairs/head (T=256) & KiB/layer T=256 & KiB/layer T=8192 & fwd ms T=256 & fwd ms T=8192 & peak MiB T=8192 \\
+\midrule
+dense & 32,896 & 256.0 & 8192.0 & 0.04 & 4.66 & 145 \\
+window & 14,368 & 64.0 & 64.0 & 0.09 & 11.60 & 753 \\
+dilated & 11,344 & 253.0 & 253.0 & 0.14 & 15.33 & 1,425 \\
+topk & 14,368 & 256.0 & 8192.0 & 0.19 & 126.89 & 18,673 \\
+linear & -- & 16.5 & 16.5 & 0.17 & 8.63 & 2,225 \\
+delta & -- & 16.0 & 16.0 & 15.36 & 489.11 & 241 \\
+\bottomrule
+\end{tabular}
+\caption{Theoretical (attended pairs per head, persistent KV/state bytes per layer) versus measured forward-only cost (B=8, random weights). Window, dilated and top-k use dense masks/scores, linear materialises a prefix tensor and delta is a Python loop, so measured cost reflects the implementation, not an efficient kernel.}
+\label{tab:t2_mqar_cost}
+\end{table}

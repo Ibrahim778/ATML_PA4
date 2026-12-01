@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Difference & Exact match [95\% CI] & NLL [95\% CI] \\
+\midrule
+Question-aware $-$ Sink + recent & +0.667 [+0.594, +0.733] & -9.162 [-10.154, -8.147] \\
+INT4 ch-K/tok-V $-$ INT4 token-wise & +1.000 [+1.000, +1.000] & -22.123 [-22.786, -21.468] \\
+Question-aware $-$ INT4 ch-K/tok-V & +0.000 [+0.000, +0.000] & -0.004 [-0.005, -0.002] \\
+FP16 + INT2 hybrid $-$ Question-aware & -0.006 [-0.017, +0.000] & +0.024 [+0.002, +0.065] \\
+FP16 + INT2 hybrid $-$ INT4 ch-K/tok-V & -0.006 [-0.017, +0.000] & +0.021 [-0.001, +0.061] \\
+\bottomrule
+\end{tabular}
+\caption{Paired bootstrap over prompts (2000 resamples) for the principal method differences.}
+\label{tab:t2_kv_bootstrap}
+\end{table}
